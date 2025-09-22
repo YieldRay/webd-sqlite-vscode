@@ -1,0 +1,11 @@
+{
+	"scripts": {
+		"start": "deno serve -A --unstable-raw-imports main.ts",
+		"dev": "deno serve -A --watch --unstable-raw-imports main.ts",
+		"build": "pnpm run --filter=./extension compile-web"
+	},
+	"dependencies": {
+		"hono": "^4.9.8"
+	},
+	"packageManager": "pnpm@10.17.1"
+}

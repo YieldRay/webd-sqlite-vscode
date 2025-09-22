@@ -1,0 +1,97 @@
+{
+    "name": "vscode-memfs",
+    "displayName": "MemFS - a file system provider sample",
+    "description": "Showcase for the file system provider API, also useful for testing again document that are not on disk.",
+    "version": "0.0.3",
+    "publisher": "vscode-samples",
+    "private": true,
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Microsoft/vscode-extension-samples"
+    },
+    "engines": {
+        "vscode": "^1.95.2"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onFileSystem:memfs"
+    ],
+    "main": "./extension",
+    "browser": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "memfs.workspaceInit",
+                "title": "Setup Workspace",
+                "category": "MemFS"
+            },
+            {
+                "command": "memfs.init",
+                "title": "Create Files",
+                "category": "MemFS"
+            },
+            {
+                "command": "memfs.reset",
+                "title": "Delete Files",
+                "category": "MemFS"
+            },
+            {
+                "command": "memfs.deleteFile",
+                "title": "Delete \"file.txt\"",
+                "category": "MemFS"
+            },
+            {
+                "command": "memfs.addFile",
+                "title": "Add \"file.txt\"",
+                "category": "MemFS"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "memfs.init",
+                    "when": "workbenchState == workspace"
+                },
+                {
+                    "command": "memfs.reset",
+                    "when": "workbenchState == workspace"
+                },
+                {
+                    "command": "memfs.deleteFile",
+                    "when": "workbenchState == workspace"
+                },
+                {
+                    "command": "memfs.addFile",
+                    "when": "workbenchState == workspace"
+                },
+                {
+                    "command": "memfs.workspaceInit",
+                    "when": "workbenchState != workspace"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "compile-web": "webpack",
+        "watch-web": "webpack --watch",
+        "package-web": "webpack --mode production --devtool hidden-source-map"
+    },
+    "devDependencies": {
+        "@types/node": "^22",
+        "@types/vscode": "^1.104.0"
+    },
+    "dependencies": {
+        "assert": "^2.1.0",
+        "buffer": "^6.0.3",
+        "path-browserify": "^1.0.1",
+        "process": "^0.11.10",
+        "ts-loader": "^9.5.4",
+        "webpack": "^5.101.3",
+        "webpack-cli": "^6.0.1"
+    }
+}
