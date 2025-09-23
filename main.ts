@@ -15,10 +15,21 @@ const app = new Hono();
 
 app.use("*", cors());
 
+app.options("*", (c, next) => {
+  if (c.req.header("Access-Control-Request-Private-Network")) {
+    c.header("Access-Control-Allow-Private-Network", "true");
+  }
+  return next();
+})
+
+function asJSON(value: unknown): string {
+  return JSON.stringify(value).replace(/"/g, '&quot;');
+}
+
 app.get("/", (c) => {
   const url = new URL(c.req.url);
   return c.html(template(indexHTML, {
-    VSCODE_WORKBENCH_WEB_CONFIGURATION: btoa(JSON.stringify({
+    VSCODE_WORKBENCH_WEB_CONFIGURATION: asJSON({
       "productConfiguration": {
         "nameShort": "The Editor",
         "nameLong": "The Editor",
@@ -46,7 +57,7 @@ app.get("/", (c) => {
           "path": "/static/extension/dist",
         },
       ],
-    })),
+    }),
   }));
 });
 

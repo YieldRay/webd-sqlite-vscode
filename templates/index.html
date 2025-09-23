@@ -245,7 +245,7 @@
         if (!configElement || !configElementAttribute) {
             throw new Error('Missing web configuration element');
         }
-        const config = JSON.parse(atob(configElementAttribute));
+        const config = JSON.parse(configElementAttribute);
         create(window.document.body, {
             ...config,
             workspaceProvider: WorkspaceProvider.create(config),
