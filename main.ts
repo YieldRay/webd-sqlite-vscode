@@ -13,14 +13,12 @@ function template(input: string, mapping: Record<string, string> = {}) {
 
 const app = new Hono();
 
-app.use("*", cors());
-
-app.options("*", (c, next) => {
-  if (c.req.header("Access-Control-Request-Private-Network")) {
-    c.header("Access-Control-Allow-Private-Network", "true");
-  }
+app.use("*", (c, next) => {
+  c.header("Access-Control-Allow-Private-Network", "true");
   return next();
 })
+
+app.use("*", cors());
 
 function asJSON(value: unknown): string {
   return JSON.stringify(value).replace(/"/g, '&quot;');
@@ -29,13 +27,12 @@ function asJSON(value: unknown): string {
 app.get("/", (c) => {
   const url = new URL(c.req.url);
   return c.html(template(indexHTML, {
-    VSCODE_WORKBENCH_WEB_CONFIGURATION: asJSON({
+    WORKBENCH_WEB_CONFIGURATION: asJSON({
       "productConfiguration": {
         "nameShort": "The Editor",
         "nameLong": "The Editor",
         "applicationName": "code-web-sample",
         "dataFolderName": ".vscode-web-sample",
-        "version": "1.95.2",
         "extensionsGallery": {
           "serviceUrl": "https://open-vsx.org/vscode/gallery",
           "itemUrl": "https://open-vsx.org/vscode/item",
@@ -43,11 +40,14 @@ app.get("/", (c) => {
             "https://openvsxorg.blob.core.windows.net/resources/{publisher}/{name}/{version}/{path}",
         },
         "extensionEnabledApiProposals": {},
+        /** IMPORTANT CONFIG TO MAKE webWorkerExtensionHostIframe.html work */
+        "webEndpointUrlTemplate": "https://unpkg.com/code-oss@1.104.2",
+        "quality": "stable",
       },
       "folderUri": {
         "scheme": "memfs",
         "authority": url.host,
-        "query": `?token=1`,
+        "query": "?",
         "path": "/",
       },
       "additionalBuiltinExtensions": [
